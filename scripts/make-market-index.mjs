@@ -36,8 +36,8 @@ if (!/^[0-9a-f]{40}$/.test(commit)) {
 
 const title = { en: 'Mahayana Bodhisattva Realization', zh: '大菩萨实证法义' };
 const description = {
-  en: 'Dharma Q&A drawn verbatim from the Holy Light teachings, a memory agent named Xiao Guang, a floating companion, and a desktop always-on-top light sprite.',
-  zh: '依圣光临在开示取法：法义问答逐字引用原文、记忆智能体小光、网页浮动小光与桌面置顶精灵。',
+  en: 'Dharma Q&A drawn verbatim from the Holy Light teachings, a memory agent named Xiao Guang, a floating companion, a Stillness room for breathing and dharma audio, and a desktop always-on-top light sprite.',
+  zh: '依圣光临在开示取法：法义问答逐字引用原文、记忆智能体小光、静室（呼吸圣号 + 听法 + 每日学习）、网页浮动小光与桌面置顶精灵。',
 };
 
 const index = {
@@ -56,8 +56,8 @@ const index = {
       name: pkg.name,
       title,
       description: {
-        en: 'Dharma Q&A with verbatim quotes, a memory agent, a floating Xiao Guang and a macOS/Windows always-on-top desktop sprite.',
-        zh: '法义问答（原文逐字引用）+ 记忆智能体小光 + 网页浮动小光 + macOS/Windows 桌面置顶精灵。',
+        en: 'Dharma Q&A with verbatim quotes, a memory agent, a Stillness room, a floating Xiao Guang and a macOS/Windows always-on-top desktop sprite.',
+        zh: '法义问答（原文逐字引用）+ 记忆智能体小光 + 静室 + 网页浮动小光 + macOS/Windows 桌面置顶精灵。',
       },
       icon: 'icon.webp',
       author: 'ruancl',

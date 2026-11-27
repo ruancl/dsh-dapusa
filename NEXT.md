@@ -2,7 +2,7 @@
 
 > 给「创造模式」新会话。工作区 `/Users/brown/Desktop/holybless_0727`。
 > 展示名：**大菩萨实证法义**（npm 包名仍是 `dsh-dapusa`，改名只动显示名，不动安装 id）。
-> 插件包在 `dsh-dapusa/`，已 link 安装到 desktop profile 并启用（v0.8.1）。
+> 插件包在 `dsh-dapusa/`，已 link 安装到 desktop profile 并启用（v0.9.0）。
 > 改代码后：`plugin_manager set_bundle dsh-dapusa enabled=false → true`，HMR 会同时替换
 > Host 模块和客户端模块，**不用重启 DSH**（已实测）。
 
@@ -15,7 +15,7 @@
 
 | 项 | 状态 |
 |---|---|
-| `dsh-dapusa` 插件包 | 已 link 安装、已启用（desktop profile），v0.8.1 |
+| `dsh-dapusa` 插件包 | 已 link 安装、已启用（desktop profile），v0.9.0 |
 | 取法引擎 `engine.js` | JS 移植，6503 段，加载 186ms；Host 内共享单例 |
 | `practice_ask` 工具 | 已注册；取法 / 拦截验证类问题实测正常 |
 | `xiaoguang_ask` 工具 | 已注册并实测：正常问题取到 3 段整段原文 + 功课；验证类问题走确定性拦截 |
@@ -23,7 +23,8 @@
 | 小光提示词装配 | `xiaoguang.js` 移植 `system_prompt.py` 的 build('assistant') 顺序 + 记忆检索 |
 | 「回答引原文」| 结构保证：模型只挑候选编号，代码逐字拼回原文与《篇名》日期（已用脚本核对为语料整段） |
 | 浏览器路由 `POST /api/dapusa/chat` | 已注册（未认证请求返回 401）；页面内收发待人工点开验证 |
-| 客户端界面 | 左侧栏入口 + 主面板三栏：学法 / 实修 / **问小光**（对话记录存本机） |
+| 客户端界面 | 左侧栏入口 + 主面板四栏：学法 / 实修 / **问小光** / **静室**（对话与静室进度都存本机） |
+| 静室 | 第四个 tab：每日学习（连续/本月/累计/月历/固定时间/标记完成）+ 呼吸圣号（4·6/4·8/5·5，5–45 分，全屏光环）+ 听法（6 条网盘音源、播放计时）；源码取自 holybless-vm `stillness.html`，按插件主题重做；进度存 `dapusa.stillness.v1` |
 | 浮动小光 | `shell.overlay` 挂一个小光精灵（用户提供的精灵图：白绒精灵/翅膀/金饰/灵珠 + 漂浮/呼吸光晕），随机念短法义；间隔可设（关闭/3/5/10/20/30/60 分钟，默认 10）；49 段短法义逐字核对；设置存 localStorage |
 | 桌面浮窗 | `native/float.swift` 编译出独立 macOS 浮窗进程（`NSWindow.Level.floating`），DSH 最小化后仍显示；Host 工具 `xiaoguang_desktop` + 路由 `/api/dapusa/desktop-float`；实测 layer=3、右下锚定、随气泡自动缩放 |
 | 菜单栏 + 自动浮出 | 原生端 NSStatusItem 菜单（念一句/显示收起/随机间隔/自动浮出/退出）；插件加载 2.5 秒后按 `settings.json` 的 `autoStart` 自动拉起；DSH 重启后实测自动浮出、父进程为新 Host pid、`state.json` 里 `menuBar:true` |
@@ -126,7 +127,7 @@ ctx.slots.inject('main', () => ctx.slots.register({
 
 ```
 dsh-dapusa/
-  package.json      # v0.8.1；dsh.bundle + dsh.client（locale / ui-layout / ui-sidebar）
+  package.json      # v0.9.0；dsh.bundle + dsh.client（locale / ui-layout / ui-sidebar）
   cordis.patch.yml  # insert id: dapusa
   index.js          # Host：practice_ask / xiaoguang_ask + /api/dapusa/chat
   engine.js         # 取法引擎 + sharedEngine()
