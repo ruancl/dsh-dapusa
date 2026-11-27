@@ -5,8 +5,8 @@
     "zh": "大菩萨实证法义"
   },
   "description": {
-    "en": "Dharma Q&A drawn verbatim from the Holy Light teachings, a memory agent named Xiao Guang, a floating companion, and a desktop always-on-top light sprite.",
-    "zh": "依圣光临在开示取法：法义问答逐字引用原文、记忆智能体小光、网页浮动小光与桌面置顶精灵。"
+    "en": "Dharma Q&A drawn verbatim from the Holy Light teachings, a memory agent named Xiao Guang, a floating companion, a Stillness room for breathing and dharma audio, and a desktop always-on-top light sprite.",
+    "zh": "依圣光临在开示取法：法义问答逐字引用原文、记忆智能体小光、静室（呼吸圣号 + 听法 + 每日学习）、网页浮动小光与桌面置顶精灵。"
   },
   "metadata": {
     "categories": {
@@ -40,8 +40,8 @@
         "zh": "大菩萨实证法义"
       },
       "description": {
-        "en": "Dharma Q&A with verbatim quotes, a memory agent, a floating Xiao Guang and a macOS/Windows always-on-top desktop sprite.",
-        "zh": "法义问答（原文逐字引用）+ 记忆智能体小光 + 网页浮动小光 + macOS/Windows 桌面置顶精灵。"
+        "en": "Dharma Q&A with verbatim quotes, a memory agent, a Stillness room, a floating Xiao Guang and a macOS/Windows always-on-top desktop sprite.",
+        "zh": "法义问答（原文逐字引用）+ 记忆智能体小光 + 静室 + 网页浮动小光 + macOS/Windows 桌面置顶精灵。"
       },
       "icon": "icon.webp",
       "author": "ruancl",
@@ -66,12 +66,12 @@
       },
       "versions": [
         {
-          "version": "0.8.1",
-          "publishTimestamp": 1794292743,
+          "version": "0.9.0",
+          "publishTimestamp": 1795744328,
           "source": {
             "type": "git",
             "url": "https://github.com/ruancl/dsh-dapusa",
-            "commit": "56a1926ad935d72e4c193874622ee179fe5aacf2"
+            "commit": "363cb36fed5f4b061bfdc5bcd915371032dfdac0"
           },
           "engines": {
             "dsh": ">=0.2.0-rc.1 <0.3.0"
