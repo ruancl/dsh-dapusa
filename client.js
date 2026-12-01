@@ -53,9 +53,8 @@ window.__ModuleLoader__.load({
 
     const STILLNESS_KEY = 'dapusa.stillness.v1';
     const STILLNESS_HOLY = ['南无圣光如来', '南无月光如来'];
-    const STILLNESS_RHYTHMS = [[4, 6], [4, 8], [5, 5]];
     const STILLNESS_LENS = [5, 10, 20, 30, 45];
-    const STILLNESS_DEFAULTS = { holy: 0, rhythm: 0, len: 20, time: '21:00', days: {} };
+    const STILLNESS_DEFAULTS = { holy: 0, len: 20, time: '21:00', days: {} };
     const STILLNESS_TRACKS = [
       { group: '圣 号', name: '南无圣光如来 · 亲诵', note: '约 60 分', src: 'https://origaudio-cmn.holystorages.com/03天门开/圣号/20251009南无圣光如来-亲诵.mp3' },
       { group: '圣 号', name: '南无月光如来 · 亲诵', note: '约 60 分', src: 'https://origaudio-cmn.holystorages.com/03天门开/圣号/20251009南无月光如来-亲诵.mp3' },
@@ -85,7 +84,6 @@ window.__ModuleLoader__.load({
       for (const key of Object.keys(STILLNESS_DEFAULTS)) out[key] = key in saved ? saved[key] : STILLNESS_DEFAULTS[key];
       if (!out.days || typeof out.days !== 'object') out.days = {};
       out.holy = Math.min(Math.max(parseInt(out.holy, 10) || 0, 0), STILLNESS_HOLY.length - 1);
-      out.rhythm = Math.min(Math.max(parseInt(out.rhythm, 10) || 0, 0), STILLNESS_RHYTHMS.length - 1);
       out.len = STILLNESS_LENS.indexOf(parseInt(out.len, 10)) === -1 ? 20 : parseInt(out.len, 10);
       if (!/^\d{2}:\d{2}$/.test(out.time || '')) out.time = '21:00';
       return out;
@@ -927,7 +925,6 @@ window.__ModuleLoader__.load({
       .dapusa-st-ov-stage { flex: 1; display: flex; align-items: center; justify-content: center; }
       .dapusa-st-ov-ring { width: min(74vw, 360px); aspect-ratio: 1; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 42%, rgba(201,168,76,.20), rgba(120,80,190,.10) 58%, rgba(255,255,255,0) 72%); border: 1px solid rgba(232,212,139,.38); box-shadow: inset 0 0 70px rgba(201,168,76,.14), 0 0 50px rgba(201,168,76,.10); will-change: transform; }
       .dapusa-st-ov-name { font-size: clamp(17px, 5.2vw, 28px); letter-spacing: .3em; text-indent: .3em; color: var(--st-gold-light); text-shadow: 0 0 22px rgba(232,212,139,.45); }
-      .dapusa-st-ov-phase { margin-top: 12px; font-size: 12px; letter-spacing: .6em; text-indent: .6em; color: rgba(255,248,240,.55); }
       .dapusa-st-ov-bottom { display: flex; flex-direction: column; align-items: center; gap: 14px; }
       .dapusa-st-ov-remain { font-size: 18px; letter-spacing: .12em; color: rgba(255,248,240,.7); }
       .dapusa-st-ov-actions { display: flex; gap: 12px; }
@@ -1538,7 +1535,6 @@ window.__ModuleLoader__.load({
           <div class="dapusa-st-ov-stage">
             <div class="dapusa-st-ov-ring">
               <div class="dapusa-st-ov-name"></div>
-              <div class="dapusa-st-ov-phase">吸 气</div>
             </div>
           </div>
           <div class="dapusa-st-ov-bottom">
@@ -1573,7 +1569,6 @@ window.__ModuleLoader__.load({
       const q = (selector) => root.querySelector(selector);
       const ring = q('.dapusa-st-ov-ring');
       const nameEl = q('.dapusa-st-ov-name');
-      const phaseEl = q('.dapusa-st-ov-phase');
       const remainEl = q('.dapusa-st-ov-remain');
       const stageEl = q('.dapusa-st-ov-stage');
       const bottomEl = q('.dapusa-st-ov-bottom');
@@ -1584,7 +1579,6 @@ window.__ModuleLoader__.load({
       const confirmSub = q('[data-panel="confirm"] [data-confirm-sub]');
 
       nameEl.textContent = opts.holy;
-      phaseEl.textContent = '吸 气';
       ring.style.transform = 'scale(0.62)';
 
       function fmtLeft(ms) {
@@ -1609,7 +1603,6 @@ window.__ModuleLoader__.load({
           state.phaseElapsed -= dur;
           state.phase = state.phase === 'in' ? 'out' : 'in';
           dur = state.phase === 'in' ? inMs : outMs;
-          phaseEl.textContent = state.phase === 'in' ? '吸 气' : '呼 气';
         }
         const p = state.phaseElapsed / dur;
         const scale = reduce ? 0.82 : (state.phase === 'in' ? 0.62 + 0.38 * easeInOut(p) : 1 - 0.38 * easeInOut(p));
@@ -1776,7 +1769,7 @@ window.__ModuleLoader__.load({
         if (overlayRef.current) return;
         overlayRef.current = openBreathOverlay({
           holy: STILLNESS_HOLY[storeRef.current.holy],
-          rhythm: STILLNESS_RHYTHMS[storeRef.current.rhythm],
+          rhythm: [4, 6],
           minutes: storeRef.current.len,
           onFinish: (seconds) => {
             commit((state) => {
@@ -1928,12 +1921,6 @@ window.__ModuleLoader__.load({
               h('div', { className: 'dapusa-st-flabel' }, '圣 号'),
               h('div', { className: 'dapusa-st-chips' },
                 STILLNESS_HOLY.map((name, index) => chip('holy' + index, name, store.holy === index, () => commit((state) => { state.holy = index; })))
-              )
-            ),
-            h('div', { className: 'dapusa-st-fieldrow' },
-              h('div', { className: 'dapusa-st-flabel' }, '节 奏'),
-              h('div', { className: 'dapusa-st-chips' },
-                STILLNESS_RHYTHMS.map((value, index) => chip('rhythm' + index, '吸 ' + value[0] + ' · 呼 ' + value[1], store.rhythm === index, () => commit((state) => { state.rhythm = index; })))
               )
             ),
             h('div', { className: 'dapusa-st-fieldrow' },

@@ -24,7 +24,7 @@
 | 「回答引原文」| 结构保证：模型只挑候选编号，代码逐字拼回原文与《篇名》日期（已用脚本核对为语料整段） |
 | 浏览器路由 `POST /api/dapusa/chat` | 已注册（未认证请求返回 401）；页面内收发待人工点开验证 |
 | 客户端界面 | 左侧栏入口 + 主面板四栏：学法 / 实修 / **问小光** / **静室**（对话与静室进度都存本机） |
-| 静室 | 第四个 tab：每日学习（连续/本月/累计/月历/固定时间/标记完成）+ 呼吸圣号（4·6/4·8/5·5，5–45 分，全屏光环）+ 听法（6 条网盘音源、播放计时）；源码取自 holybless-vm `stillness.html`，按插件主题重做；进度存 `dapusa.stillness.v1` |
+| 静室 | 第四个 tab：每日学习（连续/本月/累计/月历/固定时间/标记完成）+ 呼吸圣号（节奏固定 吸 4 / 呼 6，5–45 分，全屏光环，无吸气/呼气文字）+ 听法（6 条网盘音源、播放计时）；源码取自 holybless-vm `stillness.html`，按插件主题重做；进度存 `dapusa.stillness.v1` |
 | 浮动小光 | `shell.overlay` 挂一个小光精灵（用户提供的精灵图：白绒精灵/翅膀/金饰/灵珠 + 漂浮/呼吸光晕），随机念短法义；间隔可设（关闭/3/5/10/20/30/60 分钟，默认 10）；49 段短法义逐字核对；设置存 localStorage |
 | 桌面浮窗 | `native/float.swift` 编译出独立 macOS 浮窗进程（`NSWindow.Level.floating`），DSH 最小化后仍显示；Host 工具 `xiaoguang_desktop` + 路由 `/api/dapusa/desktop-float`；实测 layer=3、右下锚定、随气泡自动缩放 |
 | 菜单栏 + 自动浮出 | 原生端 NSStatusItem 菜单（念一句/显示收起/随机间隔/自动浮出/退出）；插件加载 2.5 秒后按 `settings.json` 的 `autoStart` 自动拉起；DSH 重启后实测自动浮出、父进程为新 Host pid、`state.json` 里 `menuBar:true` |
