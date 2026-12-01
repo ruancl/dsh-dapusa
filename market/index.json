@@ -66,12 +66,12 @@
       },
       "versions": [
         {
-          "version": "0.9.0",
-          "publishTimestamp": 1795744328,
+          "version": "0.9.1",
+          "publishTimestamp": 1796135047,
           "source": {
             "type": "git",
             "url": "https://github.com/ruancl/dsh-dapusa",
-            "commit": "363cb36fed5f4b061bfdc5bcd915371032dfdac0"
+            "commit": "bb01d7905280af1cacd8e6b0452f23b51319b1b6"
           },
           "engines": {
             "dsh": ">=0.2.0-rc.1 <0.3.0"
