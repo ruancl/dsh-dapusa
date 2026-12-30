@@ -781,7 +781,7 @@ try {
     }.GetNewClosure())
 
     $script:HideTimer = [System.Windows.Forms.Timer]::new()
-    $script:HideTimer.Interval = 26000
+    $script:HideTimer.Interval = 60000
     $script:HideTimer.Add_Tick({ try { $script:HideTimer.Stop(); Hide-Quote } catch { Log-Error $_ } }.GetNewClosure())
 
     $script:AnimTimer = [System.Windows.Forms.Timer]::new()

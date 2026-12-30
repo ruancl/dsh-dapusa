@@ -64,7 +64,7 @@ ctx.slots.inject('main', () => ctx.slots.register({
   （`dsh-dapusa-float`）即可，不用替换任何东西。根容器 `pointer-events:none`，只有小光球 /
   气泡 / 设置卡自己 `pointer-events:auto`，所以不会挡住应用。
 - 计时：首次 15–45 秒后出现；之后每次间隔 = 设定分钟 × (0.6–1.4) 随机，最短 45 秒；
-  每次显示约 26 秒自动收起。悬停/点击会打开设置卡（间隔切换、现在念一句）。
+  每次显示约 60 秒自动收起。悬停/点击会打开设置卡（间隔切换、现在念一句）。
 - 形象：用用户提供的精灵图（蓝白小精灵，`assets/xiaoguang.png` 全身 / `xiaoguang-avatar.webp` 头像，
   插件图标 `icon.webp`）。网页浮动小光/页头/侧栏用图片 + CSS 漂浮/呼吸光晕；
   原生端（Swift / PowerShell）通过 Host 复制到缓存的 `figure.png` 加载，外面加光晕与轻微浮动。

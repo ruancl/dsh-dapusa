@@ -21,7 +21,7 @@ window.__ModuleLoader__.load({
     const FLOAT_KEY = 'dapusa.xiaoguang.float.v1';
     const FLOAT_DEFAULTS = { enabled: true, minutes: 10 };
     const FLOAT_MINUTES = [0, 3, 5, 10, 20, 30, 60];
-    const FLOAT_SHOW_MS = 26000;
+    const FLOAT_SHOW_MS = 60000;
     const FLOAT_SIZE = 66;
     const FLOAT_POS_KEY = 'dapusa.xiaoguang.float.pos.v1';
 

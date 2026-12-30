@@ -91,7 +91,7 @@ final class Model: ObservableObject {
         bubbleVisible = true
         layout()
         hideTimer?.invalidate()
-        hideTimer = Timer.scheduledTimer(withTimeInterval: 26, repeats: false) { [weak self] _ in
+        hideTimer = Timer.scheduledTimer(withTimeInterval: 60, repeats: false) { [weak self] _ in
             self?.bubbleVisible = false
             self?.layout()
         }
